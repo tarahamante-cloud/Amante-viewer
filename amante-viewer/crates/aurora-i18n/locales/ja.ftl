@@ -11471,6 +11471,7 @@ ui-options-chat-logs-open = フォルダを開く
 ui-options-chat-logs-folder-help = このアカウントのファイルは新しいフォルダに移動されます。
 ui-options-chat-logs-legacy-layout = Legacy Viewerのフォルダを共有
 ui-options-chat-logs-legacy-layout-help = 選んだフォルダに、Legacy Viewerと同じ形式（first_last）でこのアカウントのファイルを書き込み、両方のビューアで同じ履歴を読んで追加できるようにします。上でLegacy Viewerのチャットログのフォルダを選んでください。Amanteは行を追加するだけで、移動・インポート・消去は行いません。オフにするとAmanteのファイルに戻ります。「日付付きのファイル」の設定は両方のビューアで同じにしてください。Second Lifeのみです。既定ではオフです。
+ui-options-chat-logs-legacy-append-only = First Last.txt と first_last.txt の両方を認識します。Amante は既存ファイルに新しい行を追加し、書き換えたり名前を変更したりしません。
 ui-options-chat-logs-moved = { $count ->
     [one] { $count }個のファイルを移動しました。
    *[other] { $count }個のファイルを移動しました。
@@ -13795,6 +13796,7 @@ movelock-title = 位置のロック
 movement-title = 移動の強化（試験的）
 movement-running = 走行を強化
 movement-fly-assist = 飛行を強化
+movement-fly-help = ×1 では通常の飛行を維持します。×5 まで上げると、より速く飛べます。
 movement-swimming = 泳ぎを有効にする
 movement-jump-obstacles = 急な障害物では水から飛び出す
 movement-water-walk = 水面を歩く／走る

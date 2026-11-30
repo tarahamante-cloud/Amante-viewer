@@ -11614,6 +11614,7 @@ ui-options-chat-logs-open = Ouvrir le dossier
 ui-options-chat-logs-folder-help = Les fichiers de ce compte sont déplacés dans le nouveau dossier.
 ui-options-chat-logs-legacy-layout = Partager le dossier du Legacy Viewer
 ui-options-chat-logs-legacy-layout-help = Écrit les fichiers de ce compte comme le Legacy Viewer les range, dans le dossier choisi (prénom_nom), pour que les deux viewers lisent et complètent le même historique. Choisissez plus haut le dossier des historiques du Legacy Viewer. Amante n'y fait qu'ajouter des lignes : rien n'est déplacé, importé ni effacé, et les fichiers d'Amante reviennent quand l'option est désactivée. Gardez le même réglage « Fichiers datés » dans les deux viewers. Second Life uniquement. Désactivé par défaut.
+ui-options-chat-logs-legacy-append-only = Les fichiers First Last.txt et first_last.txt sont tous deux reconnus. Amante ajoute des lignes aux fichiers existants sans jamais les réécrire ni les renommer.
 ui-options-chat-logs-moved = { $count ->
     [one] { $count } fichier déplacé.
    *[other] { $count } fichiers déplacés.
@@ -13950,6 +13951,7 @@ movelock-title = Verrouillage de position
 movement-title = Améliorations des mouvements (EXPERIMENTAL)
 movement-running = Améliorer la course
 movement-fly-assist = Améliorer le vol
+movement-fly-help = ×1 maintient le vol normal. Augmentez jusqu’à ×5 pour voler plus vite.
 movement-swimming = Activer la nage
 movement-jump-obstacles = Sauter hors de l’eau devant un obstacle raide
 movement-water-walk = Marcher / courir sur l’eau
