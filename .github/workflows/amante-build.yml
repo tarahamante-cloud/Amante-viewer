@@ -121,6 +121,21 @@ jobs:
         run: |
           rustup toolchain install 1.100.0 --profile minimal
           rustup override set 1.100.0
+          $policy = Get-Content -Raw update-policy.json | ConvertFrom-Json
+          $releaseVersion = $policy.minimum_supported_version
+          if ($releaseVersion -notmatch '^\d+\.\d+\.\d+$') { throw 'Update policy must name the next stable build version.' }
+          $releaseTag = "v$releaseVersion"
+          $head = (git rev-parse HEAD).Trim()
+          $tagged = git tag --list $releaseTag
+          if (-not $tagged) {
+            # This runner-only tag gives PR/main build artifacts their final
+            # version. The publisher creates the public tag only after CI passes.
+            git tag $releaseTag
+            if ($LASTEXITCODE -ne 0) { throw 'Could not set the local build version tag.' }
+          }
+          if ((git rev-parse "$releaseTag^{commit}").Trim() -ne $head) {
+            throw "The version tag $releaseTag points to a different commit."
+          }
           cargo build --release --locked -p aurora-viewer
           if ($LASTEXITCODE -ne 0) { throw 'Native Windows build failed.' }
       - name: Check local media authorization and Blender pairing on Windows

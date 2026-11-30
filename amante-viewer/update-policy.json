@@ -1,5 +1,6 @@
 {
-  "minimum_supported_version": "0.9.1",
-  "cache_invalidation_before": null,
+  "minimum_supported_version": "0.9.17",
+  "grace_hours": 48,
+  "cache_invalidation_before": "0.9.17",
   "settings_reset_before": null
 }
