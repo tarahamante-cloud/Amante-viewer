@@ -26326,7 +26326,7 @@
       "upstream": "94719638f8c68064bdd0bd6d8ab0870e3e6df6831dd54d80c556ce2fb223449d"
     },
     "crates/aurora-i18n/locales/en.ftl": {
-      "amante": "65f9d03a3e27ffd1f6d7aa7faa14708b0e0566de6b39378dd5490fa024b5e71a",
+      "amante": "05c1b5362352c4b16cd912778042d836f062569bad15c185bc20902e7c78d6f7",
       "upstream": "43876134f52392f7a9f3b7b4799694182a388c9387fe9f5f7a47dba3f7ea4e08"
     },
     "crates/aurora-i18n/locales/es.ftl": {
