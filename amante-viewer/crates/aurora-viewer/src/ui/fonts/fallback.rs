@@ -606,10 +606,7 @@ mod tests {
         };
         for (script, index, region) in CJK_FACES {
             let face = amante_fonts::Face::parse(&map, index).expect("face of the collection");
-            let family = face
-                .name(16)
-                .or_else(|| face.name(1))
-                .expect("family name");
+            let family = face.name(16).or_else(|| face.name(1)).expect("family name");
             assert!(family.ends_with(region), "{script}: face {index} is {family}");
         }
     }
