@@ -723,7 +723,7 @@ fn aligned_fallback(bytes: &'static [u8], primary: Option<fallback::RowMetrics>,
     let mut data = egui::FontData::from_static(bytes);
     if let (Some(primary), Some(own)) = (
         primary,
-        ttf_parser::Face::parse(bytes, 0)
+        amante_fonts::Face::parse(bytes, 0)
             .ok()
             .and_then(|face| fallback::RowMetrics::of(&face)),
     ) {
@@ -1251,7 +1251,7 @@ mod tests {
         }
         let faces: Vec<_> = embedded
             .into_iter()
-            .map(|ttf| ttf_parser::Face::parse(ttf, 0).expect("embedded font"))
+            .map(|ttf| amante_fonts::Face::parse(ttf, 0).expect("embedded font"))
             .collect();
         missing
             .chars()

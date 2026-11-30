@@ -605,12 +605,10 @@ mod tests {
             return;
         };
         for (script, index, region) in CJK_FACES {
-            let face = ttf_parser::Face::parse(&map, index).expect("face of the collection");
+            let face = amante_fonts::Face::parse(&map, index).expect("face of the collection");
             let family = face
-                .names()
-                .into_iter()
-                .filter(|name| name.name_id == ttf_parser::name_id::FAMILY)
-                .find_map(|name| name.to_string())
+                .name(16)
+                .or_else(|| face.name(1))
                 .expect("family name");
             assert!(family.ends_with(region), "{script}: face {index} is {family}");
         }

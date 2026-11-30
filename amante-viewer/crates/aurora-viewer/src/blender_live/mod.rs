@@ -444,10 +444,10 @@ impl Live {
         match transport::start(self.port, pairing_code.clone(), supported, rest_axes, ctx.clone(), Some(pool)) {
             Ok((shared, thread)) => {
                 self.server = Some(Server {
-                shared,
-                thread: Some(thread),
-                pairing_code,
-            });
+                    shared,
+                    thread: Some(thread),
+                    pairing_code,
+                });
                 self.error = None;
             }
             Err(e) => self.error = Some(e.to_string()),

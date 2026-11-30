@@ -31814,7 +31814,7 @@
       "upstream": "01ba7ac671cabe42c7f136b00724c0b1e61781be9ea3554a9edcc64ac6205161"
     },
     "crates/aurora-viewer/src/blender_live/mod.rs": {
-      "amante": "d4bd05e4389311cc815c26413b6108654f7d5cf4f391f5efaf3146c65cef055f",
+      "amante": "7beb7141967fc96fe6ee946aaa7e4ab3ccb921183e14695c400d63dbd47dae01",
       "upstream": "491515c95a139c7bb60a637acaded3c1cc25df129db9cb551e65b46301a5333c"
     },
     "crates/aurora-viewer/src/blender_live/objects.rs": {
@@ -31834,7 +31834,7 @@
       "upstream": "ed1671ab023b972241a231f4b9be66d8845e683c6941d226985de381fd6ed4a6"
     },
     "crates/aurora-viewer/src/blender_live/tests.rs": {
-      "amante": "24cfffac510b33452e19b567d2a02a4c518ad835cb2249c1bd2d4ea51c748f9e",
+      "amante": "8a0cf530503a48f078c9f119c60364bda98ac6af71b4d409b3b5e858cdcba8ca",
       "upstream": "b69bc5949049949b791323771103f52ab49c49791e7488a3af616aac26ee9909"
     },
     "crates/aurora-viewer/src/blender_live/thumbnail.rs": {
