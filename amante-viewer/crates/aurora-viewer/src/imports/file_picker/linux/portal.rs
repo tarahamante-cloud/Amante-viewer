@@ -2,10 +2,7 @@ use super::super::Kind;
 use super::{Cancellation, PathBuf, Request};
 use futures_lite::{StreamExt, future::race};
 use std::{collections::HashMap, time::Duration};
-use zbus::{
-    Connection, MatchRule, MessageStream, OwnedObjectPath, OwnedVariant, Proxy, Variant,
-    message::Type,
-};
+use zbus::{Connection, MatchRule, MessageStream, OwnedObjectPath, OwnedVariant, Proxy, Variant, message::Type};
 
 const DESTINATION: &str = "org.freedesktop.portal.Desktop";
 const REQUEST: &str = "org.freedesktop.portal.Request";
