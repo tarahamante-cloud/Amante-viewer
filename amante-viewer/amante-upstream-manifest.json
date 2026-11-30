@@ -31834,7 +31834,7 @@
       "upstream": "ed1671ab023b972241a231f4b9be66d8845e683c6941d226985de381fd6ed4a6"
     },
     "crates/aurora-viewer/src/blender_live/tests.rs": {
-      "amante": "24cfffac510b33452e19b567d2a02a4c518ad835cb2249c1bd2d4ea51c748f9e",
+      "amante": "15db79fdf89a1ff0a90fce7883e6e95dd45c99bd895d13757171dd97e1d44403",
       "upstream": "b69bc5949049949b791323771103f52ab49c49791e7488a3af616aac26ee9909"
     },
     "crates/aurora-viewer/src/blender_live/thumbnail.rs": {

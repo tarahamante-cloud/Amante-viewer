@@ -1317,8 +1317,7 @@ fn blender_live_transport_handshake_errors_reconnect_and_latest_slot() {
     let probe = std::net::TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).expect("free port");
     let port = probe.local_addr().expect("address").port();
     let code = amante_local_ipc::pairing::new_code();
-    let (shared, thread) =
-        transport::start_listener(probe, code.clone(), supported(), Default::default(), ctx, None).expect("start");
+    let (shared, thread) = transport::start_listener(probe, code.clone(), supported(), Default::default(), ctx, None).expect("start");
     let owner = Server {
         shared: shared.clone(),
         pairing_code: code.clone(),
