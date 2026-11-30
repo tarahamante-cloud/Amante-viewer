@@ -18,7 +18,7 @@
     },
     "crates/aurora-viewer/src/imports/file_picker/linux/portal.rs": {
       "base": "2694e24622baa1837e35a18dc969d3d29778701775422a2a685a385f2eea4c9e",
-      "sha256": "f50763fd11ae55b4be5a03ae8e96fb1cadbb0df7dbe0c5668287a910c48211b5"
+      "sha256": "a6e2cac2be63c7b9b9251afacc7c35b57d2bdc0a90f84f633f29a2c6b816f5e1"
     },
     "crates/aurora-viewer/src/slurl_handoff.rs": {
       "base": "839d3d16796c6cb9b3c2afc3055df674738f389ed7c7b96252775b05332e1af8",
