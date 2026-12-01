@@ -70,12 +70,22 @@ jobs:
             sha256sum "$compatibility_name" > "$compatibility_name.sha256"
             sha256sum "$public_name" > "$public_name.sha256"
           )
+          policy_defaults="$(gh api "repos/$repo/contents/amante-viewer/update-policy.json?ref=$commit" -H 'Accept: application/vnd.github.raw')"
+          jq -e '.minimum_supported_version != null and .grace_hours != null and .cache_invalidation_before != null' \
+            <<< "$policy_defaults" >/dev/null
+          jq --arg version "$release_version" \
+            '{schema:1, version:$version, minimum_supported_version:.minimum_supported_version, grace_hours:.grace_hours, cache_invalidation_before:.cache_invalidation_before, settings_reset_before:.settings_reset_before}' \
+            <<< "$policy_defaults" > package/aurora-update-policy.json
+          jq -e --arg version "$release_version" \
+            '.version == $version and .minimum_supported_version == $version and .grace_hours == 48 and .cache_invalidation_before == $version and .settings_reset_before == null' \
+            package/aurora-update-policy.json >/dev/null
           {
             echo "COMMIT=$commit"
             echo "VERSION=$release_version"
             echo "RELEASE_TAG=v$release_version"
             echo "COMPATIBILITY_NAME=$compatibility_name"
             echo "PUBLIC_NAME=$public_name"
+            echo "POLICY_NAME=aurora-update-policy.json"
           } >> "$GITHUB_ENV"
 
       - name: Sign the update checksum for the in-viewer updater
@@ -95,11 +105,15 @@ jobs:
             -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/signature.rs"
           sed -n '/release-keys-begin/,/release-keys-end/p' "$RUNNER_TEMP/signature.rs" | grep -qi "\"$public\""
           sidecar="package/$COMPATIBILITY_NAME.sha256"
+          policy="package/$POLICY_NAME"
           openssl pkeyutl -sign -rawin -inkey "$key" -in "$sidecar" -out "$sidecar.sig"
+          openssl pkeyutl -sign -rawin -inkey "$key" -in "$policy" -out "$policy.sig"
           test "$(stat -c %s "$sidecar.sig")" -eq 64
+          test "$(stat -c %s "$policy.sig")" -eq 64
           # Verify the written signature with the public key before publishing.
           openssl pkey -in "$key" -pubout -out "$RUNNER_TEMP/update-signing.pub"
           openssl pkeyutl -verify -rawin -pubin -inkey "$RUNNER_TEMP/update-signing.pub" -in "$sidecar" -sigfile "$sidecar.sig"
+          openssl pkeyutl -verify -rawin -pubin -inkey "$RUNNER_TEMP/update-signing.pub" -in "$policy" -sigfile "$policy.sig"
 
       - name: Publish the verified Windows preview
         shell: bash
@@ -110,12 +124,14 @@ jobs:
             "package/$COMPATIBILITY_NAME" \
             "package/$COMPATIBILITY_NAME.sha256" \
             "package/$COMPATIBILITY_NAME.sha256.sig" \
+            "package/$POLICY_NAME" \
+            "package/$POLICY_NAME.sig" \
             "package/$PUBLIC_NAME" \
             "package/$PUBLIC_NAME.sha256" \
             --repo "$repo" \
             --target "$COMMIT" \
             --title "Amante Viewer Alpha v$VERSION" \
-            --notes "Amante Viewer Alpha v$VERSION, built from commit $COMMIT. Integrates official Aurora Viewer v0.9.13, including the cumulative 0.9.12 update: 15 interface languages, Game Controls, world photo looks and LUTs, and updates to chat, avatars and inventory. Newer features include Phototools lighting and depth-of-field controls, ray-traced shadows and indirect lighting, optional planet curvature, improved outfits, Contacts, materials, camera controls, and many fixes across chat, inventory, avatars and RLVa. Protected rendering, texture, clothing, networking and other runtime files are byte-identical to official Aurora v0.9.13. Amante retains its branding, crest, palette, settings, saved accounts, credential namespaces, owner update feed, maintained dependencies and local-peer protections. Blender retains Amante's mutual session pairing: use the Amante addon. Director recording requires ffmpeg. Settings are kept; the first region may load more slowly while the cache rebuilds. A Windows desktop shortcut is created on the first normal launch from the extracted folder; keep that folder in place. Published releases are detected at login unless update notices are disabled or this version was skipped. This is unsigned Alpha preview software, not a final release. The public Windows x64 download does not require a GitHub sign-in. Passing builds and offline tests do not prove rendering in a logged-in Second Life session. Verify the accompanying SHA-256 checksum before installing."
+            --notes "Amante Viewer Alpha v$VERSION, built from commit $COMMIT. Integrates official Aurora Viewer v0.9.14. Highlights: customizable interface bars, blocks, drawers and saved layouts with undo/redo; a tabbed inventory explorer with split views, filters and preview; Inspect and Area Search with 3D views; LiveMesh for Maya 2022+ and the Fit lab; a rebuilt AO window with avatar preview; Aurora Weather sun and moon rays, motion blur and volumetric fog; and voice across region borders, plus upstream fixes. The Amante update is required within 48 hours. The cache clears once and rebuilds; settings are kept. Turning RLVa off takes effect after restarting. NVIDIA DLSS is not included in this download; it is for private builds only and must not be redistributed. Protected engine source is byte-identical to official Aurora v0.9.14. Amante retains its branding, crest, palette, saved accounts, credential namespaces, owner update feed, maintained dependencies and local-peer protections. Blender keeps Amante mutual pairing; use the Amante addon. This is unsigned Alpha preview software, not a final release. The Windows x64 download does not require GitHub sign-in. CI builds and offline tests do not prove rendering in a logged-in Second Life session. Verify the signed SHA-256 checksum before installing."
 
           release_url="https://github.com/$repo/releases/tag/$RELEASE_TAG"
           echo "Published $release_url" >> "$GITHUB_STEP_SUMMARY"
