@@ -385,12 +385,12 @@ mod tests {
         };
         let saver = &SAVERS[0];
         futures_lite::future::block_on(async {
-            let service = zbus::connection::Builder::address(bus.address.as_str())?
+            let service = zbus::connection::Builder::address(bus.address.as_str())
                 .name(saver.name)?
                 .serve_at(saver.path, FakeSaver(true))?
                 .build()
                 .await?;
-            let client = zbus::connection::Builder::address(bus.address.as_str())?.build().await?;
+            let client = zbus::connection::Builder::address(bus.address.as_str()).build().await?;
             let mut said = Box::pin(bus::screen_saver(&client, saver).await?);
             assert_eq!(next_within(&mut said).await, Some(true), "GetActive first");
             service
@@ -452,13 +452,13 @@ mod tests {
             return;
         };
         futures_lite::future::block_on(async {
-            let service = zbus::connection::Builder::address(bus.address.as_str())?
+            let service = zbus::connection::Builder::address(bus.address.as_str())
                 .name("org.freedesktop.login1")?
                 .serve_at("/org/freedesktop/login1", FakeManager)?
                 .serve_at(FAKE_SESSION, FakeSession(true))?
                 .build()
                 .await?;
-            let client = zbus::connection::Builder::address(bus.address.as_str())?.build().await?;
+            let client = zbus::connection::Builder::address(bus.address.as_str()).build().await?;
             let mut said = Box::pin(bus::logind(client).await?);
             assert_eq!(next_within(&mut said).await, Some(true), "the value at the time first");
             let session = service.object_server().interface::<_, FakeSession>(FAKE_SESSION).await?;

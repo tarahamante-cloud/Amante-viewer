@@ -73,7 +73,7 @@ if tag in ("v0.9.13", "v0.9.14", "v0.9.15"):
         (
             "crates/aurora-viewer/src/ui/fonts/fallback.rs",
             "ttf_parser::fonts_in_collection(data).unwrap_or(1).min(64)",
-            "amante_fonts::fonts_in_collection(data).unwrap_or(1).min(64)",
+            "amante_fonts::fonts_in_collection(data).min(64)",
         ),
         (
             "crates/aurora-viewer/src/ui/fonts/fallback.rs",
@@ -132,6 +132,15 @@ if tag in ("v0.9.13", "v0.9.14", "v0.9.15"):
             )
         else:
             assert text.count(new) == 1, f"Expected one upstream compatibility point in {name}"
+
+    path = prepared / "crates/aurora-viewer/src/session_lock.rs"
+    text = path.read_text()
+    old = "zbus::connection::Builder::address(bus.address.as_str())?"
+    new = "zbus::connection::Builder::address(bus.address.as_str())"
+    if text.count(old) == 4:
+        path.write_text(text.replace(old, new))
+    else:
+        assert text.count(new) == 4, "Expected four zbus address builders in session-lock tests"
 
 # Keep localization keys and protocol identifiers intact. The release's new
 # product-owned copy follows the existing Amante identity; author credits do not.
