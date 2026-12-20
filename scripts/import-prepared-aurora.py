@@ -203,6 +203,33 @@ for path in sorted((prepared / "crates/aurora-i18n/locales").glob("*.ftl")):
             lines[i] = line.replace("Aurora", "Amante")
     path.write_text("".join(lines))
 
+locale_dir = prepared / "crates/aurora-i18n/locales"
+english = (locale_dir / "en.ftl").read_text()
+if "livemesh-pairing-code =" in english:
+    pairing_translations = {
+        "fr.ftl": (
+            "livemesh-pairing-code = Code d’association",
+            "livemesh-pairing-copy = Copier le code",
+            "livemesh-pairing-note = Collez ce code temporaire dans le module complémentaire Amante LiveMesh. Il change au démarrage d’une nouvelle session.",
+        ),
+        "ja.ftl": (
+            "livemesh-pairing-code = ペアリングコード",
+            "livemesh-pairing-copy = コードをコピー",
+            "livemesh-pairing-note = この一時コードを Amante LiveMesh アドオンに貼り付けてください。新しいセッションを開始するとコードが変わります。",
+        ),
+    }
+    for locale, entries in pairing_translations.items():
+        path = locale_dir / locale
+        text = path.read_text()
+        for entry in entries:
+            key = entry.split(" =", 1)[0] + " ="
+            count = sum(line.startswith(key) for line in text.splitlines())
+            if count == 0:
+                text = text.rstrip() + "\n" + entry + "\n"
+            else:
+                assert count == 1, f"Expected one localized LiveMesh pairing key in {locale}"
+        path.write_text(text)
+
 protected = (
     "crates/aurora-render/", "crates/aurora-net/", "crates/aurora-assets/",
     "crates/aurora-viewer/src/scene/", "crates/aurora-viewer/src/world/",

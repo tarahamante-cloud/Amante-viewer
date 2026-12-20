@@ -26387,7 +26387,7 @@
       "upstream": "f0cfd04609dcd3f1797b9fa96e6641f7b86b87765444b53b336003715bf4c2f3"
     },
     "crates/aurora-i18n/locales/fr.ftl": {
-      "amante": "43cfe1921bcf461ebeb6a9b44bfa3f6276647ffc6c7e65f5c8f2c422de917970",
+      "amante": "29df70c1199a311da650ca8ddc46e880dbb4ff0690fee269cc096fe03ca483c1",
       "upstream": "604a98725388330f4fcee6b62aab5d04845d271ad6b3a48a50ba444ed661340a"
     },
     "crates/aurora-i18n/locales/it.ftl": {
@@ -26395,7 +26395,7 @@
       "upstream": "1a83d5f8507082e51211a2739fa99fd7e8e0ee35585c76a3e51d0d8f5f767958"
     },
     "crates/aurora-i18n/locales/ja.ftl": {
-      "amante": "b36a8b5ec48951ad9429a997dcba125daf7980a373783a1e15f5c3d48223d745",
+      "amante": "bf145fdb40f3fd4bc77fa204f95006e98c053eb353e8d7a40698624eb73e2eee",
       "upstream": "d9eab5f87fca08181d41ada6f19a56219ab8b0a91d99110de44354766fc7b31a"
     },
     "crates/aurora-i18n/locales/nb.ftl": {
