@@ -7,13 +7,13 @@ This is source synchronization only: it does not publish a build or a download.
 import hashlib
 import json
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tarfile
 
 prepared = Path(sys.argv[1]).resolve()
-tag = sys.argv[2]
+tag_ref = sys.argv[2]
+tag = tag_ref.rsplit("/", 1)[-1]
 destination = Path(sys.argv[3] if len(sys.argv) > 3 else "amante-viewer").resolve()
 
 
@@ -26,7 +26,7 @@ def digest(data):
 
 
 assert not git("ls-files", "--unmerged"), "Resolve and stage the merge first"
-commit = git("rev-parse", f"{tag}^{{commit}}").decode().strip()
+commit = git("rev-parse", f"{tag_ref}^{{commit}}").decode().strip()
 releases = {
     "v0.9.1": "76f7cd150bb6238fbe5eb895e47ee84777896dfe",
     "v0.9.2": "fde838f1234ebfa2848445965f1f90541f0652f6",
@@ -37,6 +37,8 @@ releases = {
     "v0.9.10": "1c9c39c2c33645fdbcf4351245bc15ee72d8dde9",
     "v0.9.11": "3d1420a932af25ff62be3d22a4c5718e428b8c41",
     "v0.9.13": "e961b7df61c49552773f3bc209d7d80d92a0b16b",
+    "v0.9.14": "eed10a2105f72eb22969f02b092923ddfc8bfc6a",
+    "v0.9.15": "890909e2858c4c0aee19f29b4de41506fff3622d",
 }
 assert releases.get(tag) == commit, "Unexpected release"
 metadata = {"amante-upstream-manifest.json", "amante-security-manifest.json"}
@@ -44,14 +46,46 @@ files = set(git("ls-files", "-z").decode().strip("\0").split("\0")) - metadata
 assert all(not Path(p).is_absolute() and ".." not in Path(p).parts for p in files)
 
 # Keep the Amante font migration and maintained Linux bus version compatible
-# with the upstream UI tests and portal implementation. These are narrowly
+# with the upstream UI tests, session lock, and portal implementation. These are narrowly
 # inventoried source adaptations, not renderer or runtime changes.
-if tag == "v0.9.13":
+if tag in ("v0.9.13", "v0.9.14", "v0.9.15"):
     adaptations = [
         (
             "crates/aurora-viewer/src/ui/options/pages/game_controls.rs",
-            "ttf_parser::Face::parse(crate::ui::fonts::PROMPTFONT_TTF, 0)",
-            "amante_fonts::Face::parse(crate::ui::fonts::PROMPTFONT_TTF, 0)",
+            "ttf_parser::Face::parse(crate::ui::fonts::promptfont(), 0)",
+            "amante_fonts::Face::parse(crate::ui::fonts::promptfont(), 0)",
+        ),
+        (
+            "crates/aurora-viewer/src/ui/emoji.rs",
+            "ttf_parser::Face<'_>",
+            "amante_fonts::Face<'_>",
+        ),
+        (
+            "crates/aurora-viewer/src/ui/emoji.rs",
+            "ttf_parser::Face::parse(data.bytes(), data.index)",
+            "amante_fonts::Face::parse(data.bytes(), data.index)",
+        ),
+        (
+            "crates/aurora-viewer/src/ui/emoji.rs",
+            "ttf_parser::Face::parse(super::fonts::noto_regular(), 0)",
+            "amante_fonts::Face::parse(super::fonts::noto_regular(), 0)",
+        ),
+        (
+            "crates/aurora-viewer/src/session_lock.rs",
+            '''        let rule = MatchRule::builder()
+            .msg_type(Type::Signal)
+            .sender(saver.name)?
+            .interface(saver.interface)?
+            .member("ActiveChanged")?
+            .build();
+        let changes = MessageStream::for_match_rule(rule, bus, Some(8)).await?;''',
+            '''        let rule = MatchRule::builder()
+            .msg_type(Type::Signal)
+            .sender(saver.name)
+            .interface(saver.interface)
+            .member("ActiveChanged")
+            .build()?;
+        let changes = MessageStream::for_match_rule(rule, bus, Some(std::num::NonZeroUsize::new(8).expect("non-zero queue size"))).await?;''',
         ),
         (
             "crates/aurora-viewer/src/imports/file_picker/linux/portal.rs",
@@ -72,11 +106,6 @@ if tag == "v0.9.13":
     .await?;''',
         ),
         (
-            "crates/aurora-viewer/src/imports/file_picker/linux/portal.rs",
-            "    zvariant::{OwnedObjectPath, OwnedValue, Value},",
-            "    OwnedObjectPath, OwnedValue, Value,",
-        ),
-        (
             "crates/aurora-viewer/src/updater.rs",
             "                checksum: None,",
             "                sha256: None,",
@@ -93,13 +122,6 @@ if tag == "v0.9.13":
             )
         else:
             assert text.count(new) == 1, f"Expected one upstream compatibility point in {name}"
-
-    portal = prepared / "crates/aurora-viewer/src/imports/file_picker/linux/portal.rs"
-    text = portal.read_text()
-    for old, new in (("OwnedValue", "OwnedVariant"), ("Value", "Variant")):
-        text, count = re.subn(rf"\b{old}\b", new, text)
-        assert count or re.search(rf"\b{new}\b", text), f"Expected zbus type in portal.rs: {old}"
-    portal.write_text(text)
 
 # Keep localization keys and protocol identifiers intact. The release's new
 # product-owned copy follows the existing Amante identity; author credits do not.
@@ -128,13 +150,14 @@ security_files = {
     "crates/aurora-viewer/src/slurl_handoff.rs",
     "crates/aurora-viewer/src/ui/options/pages/game_controls.rs",
     "crates/aurora-viewer/src/imports/file_picker/linux/portal.rs",
+    "crates/aurora-viewer/src/session_lock.rs",
     "crates/aurora-viewer/src/updater.rs",
 }
 security_prefixes = ("crates/amante-fonts/", "crates/amante-credentials/")
 manifest = {"upstream": commit, "release": tag, "files": {}, "added": {}}
 security = {"upstream": commit, "files": {}, "added": {}}
 upstream_names = set()
-archive = subprocess.Popen(["git", "-C", str(prepared), "archive", tag], stdout=subprocess.PIPE)
+archive = subprocess.Popen(["git", "-C", str(prepared), "archive", tag_ref], stdout=subprocess.PIPE)
 with tarfile.open(fileobj=archive.stdout, mode="r|") as tree:
     for entry in tree:
         if not entry.isfile():
@@ -163,6 +186,13 @@ old = subprocess.check_output(["git", "-C", str(destination), "ls-files", "-z", 
 for relative in filter(None, old):
     if relative not in files | metadata:
         (destination / relative).unlink(missing_ok=True)
+        parent = (destination / relative).parent
+        while parent != destination:
+            try:
+                parent.rmdir()
+            except OSError:
+                break
+            parent = parent.parent
 for name in sorted(files):
     source, target = prepared / name, destination / name
     data = source.read_bytes()

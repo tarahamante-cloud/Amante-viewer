@@ -407,9 +407,21 @@ impl MediaPlugin {
         let env: Vec<(String, String)> = stream_volume.iter().map(crate::stream_volume::StreamVolume::env).collect();
         #[cfg(not(target_os = "linux"))]
         let env: Vec<(String, String)> = Vec::new();
-        let process = PluginProcess::launch(&paths.launcher, &paths.plugin_dir, &file, &env)?;
+        let mut process = PluginProcess::launch(&paths.launcher, &paths.plugin_dir, &file, &env)?;
+        // a profile folder of its own, gone with this process, not at the
+        // next start as in the Second Life viewer (cef_profile.rs)
+        let profile = (plugin == "media_plugin_cef")
+            .then(|| process.pid())
+            .flatten()
+            .and_then(|pid| crate::cef_profile::Profile::create(&browser.cache_path, pid));
+        let cache_path = profile
+            .as_ref()
+            .map_or_else(|| browser.cache_path.clone(), crate::cef_profile::Profile::cache_path);
+        if let Some(profile) = profile {
+            process.remove_profile_after_exit(profile);
+        }
         #[allow(unused_mut)]
-        let mut media = Self::with_process(process, plugin, width, height, browser, target);
+        let mut media = Self::with_process(process, plugin, width, height, browser, target, cache_path);
         #[cfg(target_os = "linux")]
         {
             media.stream_volume = stream_volume;
@@ -417,7 +429,15 @@ impl MediaPlugin {
         Ok(media)
     }
 
-    fn with_process(process: PluginProcess, plugin: &str, width: i32, height: i32, browser: &BrowserSettings, target: &str) -> MediaPlugin {
+    fn with_process(
+        process: PluginProcess,
+        plugin: &str,
+        width: i32,
+        height: i32,
+        browser: &BrowserSettings,
+        target: &str,
+        cache_path: String,
+    ) -> MediaPlugin {
         let mut m = MediaPlugin {
             process,
             file_picker: None,
@@ -476,7 +496,7 @@ impl MediaPlugin {
         // newSourceFromMediaType: settings first, the media init last
         m.send(
             PluginMessage::new(CLASS_MEDIA, "set_user_data_path")
-                .with("cache_path", browser.cache_path.as_str())
+                .with("cache_path", cache_path.as_str())
                 .with("username", browser.username.as_str())
                 .with("cef_log_file", browser.cef_log_file.as_str())
                 .with("cef_verbose_log", false),
@@ -837,7 +857,8 @@ impl MediaPlugin {
     }
 
     /// Linux native key data, as LLWindowSDL::getNativeKeyData of the SDL2
-    /// build (indra/llwindow/llwindowsdl2.cpp): the SDL keycode (or the typed
+    /// build (indra/llwindow/llwindowsdl.cpp, llwindowsdl2.cpp before
+    /// Firestorm's SDL rename): the SDL keycode (or the typed
     /// UTF-16 unit), its Windows virtual key, the GDK-like modifier mask
     /// (shift 1, control 4, alt 8) and the kind of input.
     pub fn native_key_data_sdl(virtual_key: u32, virtual_key_win: u32, modifiers: u32, input_type: &str) -> Llsd {
@@ -1256,7 +1277,7 @@ mod tests {
         // The helper performs the normal authorized child handshake and echoes
         // size responses over TCP, not through a mocked receive method.
         crate::process::tests::release_child(&mut process);
-        let mut media = MediaPlugin::with_process(process, "synthetic", 128, 128, &BrowserSettings::default(), "");
+        let mut media = MediaPlugin::with_process(process, "synthetic", 128, 128, &BrowserSettings::default(), "", String::new());
         let deadline = Instant::now() + Duration::from_secs(5);
         while !media.process.is_running() && !media.process.is_done() && Instant::now() < deadline {
             media.idle();

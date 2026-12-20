@@ -9,53 +9,57 @@
   },
   "files": {
     "Cargo.lock": {
-      "base": "31bc9b5223ae32cd2ca7c6beacd4485706bfffd77fbeac71607a998ec75f7d70",
-      "sha256": "f6751111c0dff1dcbcc035ef76b09aa1708beb38e80c6e926b867c80bf1e3774"
+      "base": "8c14bc09918a872bc14a775bdf1173c1bfe6c02a9690df423de7f356e20bab43",
+      "sha256": "3c1b5baf37e646a2a9f2b02c0ceabca0dd4d93ca25a6d65e98924d133a3f813b"
     },
     "crates/aurora-viewer/Cargo.toml": {
-      "base": "2a817e439200fd28e405a5c722cabc85055c41f3d4167f24407d776f4f0aa5bd",
-      "sha256": "35abfb58be65ed792406b594ad31381c4032fef62fdc5528087ba4e527c537f4"
+      "base": "339513cd6f8cf27eb60667bb0764ec5fb8e4275a40d2e08cee41d956c965fe19",
+      "sha256": "7138ff144bb18390dffe129356a92a399a8c6fbe8361d239cded5783a7ac309d"
     },
     "crates/aurora-viewer/src/imports/file_picker/linux/portal.rs": {
       "base": "2694e24622baa1837e35a18dc969d3d29778701775422a2a685a385f2eea4c9e",
       "sha256": "f3b42db20bf324b8f0c4aabe3e0065347031fceff03195801c7a275b2e786da9"
+    },
+    "crates/aurora-viewer/src/session_lock.rs": {
+      "base": "94c5c452d1c1f206bd3d3870f67b75830d0fb57d75a0eff58c238ff52c9871de",
+      "sha256": "437df19e55162b65ad697b0ea7c2a6f5e9fc5d74576a2085935e70081ea16fb4"
     },
     "crates/aurora-viewer/src/slurl_handoff.rs": {
       "base": "839d3d16796c6cb9b3c2afc3055df674738f389ed7c7b96252775b05332e1af8",
       "sha256": "1bb8273dccbd840542c1f2c3fbc5e0ac253416f9ed394d42f60e63669263d658"
     },
     "crates/aurora-viewer/src/system_notify.rs": {
-      "base": "22ed00b5a5eed3fe2ab64a00f659e355a9b1d6bbaa9213b84db4f83912c1bb7e",
-      "sha256": "de98ea7968bc6968378d8bc6c578bcad97a9222fa968093b113ac7614670bfcd"
+      "base": "7a1da1831716eae9cfacd20a0e2f0e1f900e4b8db4584cb60b6ded845e49d7f8",
+      "sha256": "a6ef5e1486502271a50f42e994c234bf1e2aa43c8ebb317fef8dc9dab12a01af"
     },
     "crates/aurora-viewer/src/ui/emoji.rs": {
-      "base": "62cad0284dad5cd66b97b15ab44f1116f598a213e5c91231ab5dcf3b158da3df",
-      "sha256": "1c24db32c60c2731c3a64e1c8d21627c61aa5bad0dfb65a5de80d6c9bfadd148"
+      "base": "c16d4cbeed348827c949ba7065f615f6c5fe9df902ceea7bcc56b2d78435bb26",
+      "sha256": "bec5c0b4b59da8f4f594fd16ed422d209908867680cbcc422c898381ca45cf1c"
     },
     "crates/aurora-viewer/src/ui/fonts.rs": {
-      "base": "26f6cebbc2120a6dd64cef524fc9fb38148261f5a6ea4a8c56add3ad954936ff",
-      "sha256": "d5b3bef22f708c71f632461f873c4840da70d90579014c295cdb0775da08bd5b"
+      "base": "f112825e44579ebe769ee1975936ef624e5aae28a255eefcc82c5d0ce3d4fc5c",
+      "sha256": "a8b8f216b36c34a76f52f1767eb4cb496be9a1e470920d4759944c2df39cdb0c"
     },
     "crates/aurora-viewer/src/ui/fonts/fallback.rs": {
-      "base": "bab1705c6a7d529bdc7194b9250254a5d6646fac8314af3f7b192c82a005d502",
-      "sha256": "b3506f85e39f02f12d0bface92cc3f5d2633db4c03a49831df875ce03692136d"
+      "base": "ae9c243cc7d6c49e4411e7f20dfeef1643592865cf9221d622ded30484c7e479",
+      "sha256": "4f5cba9318cb0f3196851f5cfb0317c1ceb4254abfd06c80038e432128a1098f"
     },
     "crates/aurora-viewer/src/ui/fonts/preview.rs": {
-      "base": "18a82782c0c28fb5355a4aaa593f6e9203b45c903168a60640a4b6320f748063",
-      "sha256": "7d93ab286d9222e3a2929d621d12d9ba3fe9700e040f734237a2232195ec9594"
+      "base": "9a9b8fa5229b3cab5d5210f89235933b105c2071112ba5d426ef2abad2a83dc6",
+      "sha256": "a58156f528956d53fb3e1de5201f4c0980f5f0f188707cd713a6e7f108966342"
     },
     "crates/aurora-viewer/src/ui/options/pages/game_controls.rs": {
-      "base": "ad2ada24bb9f8e5dc1712920128cd5fc322e153ff7e298002a5aa194a41484f0",
-      "sha256": "ddfdff365ef7ea1235d4666b66e9bca503edfa15cbd4505230b63c7d53b076c9"
+      "base": "f359d765c7888310d04118cbee95cf3fcd16ab3915759e7a65c15d19a1fcfbef",
+      "sha256": "31f77682322f3cf9ed2cf11d3136de3d641975387ca8cd1c710e74eae2a08b7d"
     },
     "crates/aurora-viewer/src/updater.rs": {
       "base": "24217c0b6b89c56a199e473166ce81ed781f91c26150088f670ac3eabbb7b4a5",
       "sha256": "bfb04b21c54ef2f5e8714fea53559d810b1e39ead2c83f3a8bf5220033f899b2"
     },
     "scripts/package.ps1": {
-      "base": "fae1dba060e2b6296b2717bc0fe6417cc82a8883557eff36a499ae6b86e0219b",
-      "sha256": "294b2cf3612c805879cea82014f3380f3ac130f623afb638c51862a2c6caeaa3"
+      "base": "b2f061e1b4fa9c2287c2b81580baec5b80dfde778c3749f4749ef895e8c2fdba",
+      "sha256": "25af1d10411795d54b08661eb69944426651096cd779cf69eceb21d69a1f696d"
     }
   },
-  "upstream": "eed10a2105f72eb22969f02b092923ddfc8bfc6a"
+  "upstream": "890909e2858c4c0aee19f29b4de41506fff3622d"
 }

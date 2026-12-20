@@ -397,9 +397,9 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("aurora-font-previews-{}-{test}", std::process::id()));
         std::fs::create_dir_all(&dir).expect("temporary folder");
         [
-            ("Inter", super::super::INTER_TTF),
-            ("Noto Sans", super::super::NOTO_TTF),
-            ("Roboto", super::super::ROBOTO_TTF),
+            ("Inter", super::super::inter_regular()),
+            ("Noto Sans", super::super::noto_regular()),
+            ("Roboto", super::super::roboto_regular()),
         ]
         .into_iter()
         .map(|(name, data)| {
@@ -484,7 +484,7 @@ mod tests {
 
     #[test]
     fn a_name_is_drawn_at_the_size_egui_gives_its_face() {
-        let face = amante_fonts::Face::parse(super::super::INTER_TTF, 0).expect("Inter parses");
+        let face = amante_fonts::Face::parse(super::super::inter_regular(), 0).expect("Inter parses");
         let image = rasterize(&face, "Inter", 20.0, 1000.0).expect("Inter draws its name");
         let k = 20.0 / f32::from(face.units_per_em());
         let height = (face.ascender() - face.descender() + face.line_gap()) * k;
@@ -500,7 +500,7 @@ mod tests {
 
     #[test]
     fn a_face_draws_its_name_only_with_every_glyph() {
-        let face = amante_fonts::Face::parse(super::super::INTER_TTF, 0).expect("Inter parses");
+        let face = amante_fonts::Face::parse(super::super::inter_regular(), 0).expect("Inter parses");
         assert!(draws(&face, "Inter Display"));
         // Inter has no Han glyphs: such a name stays in the interface font
         assert!(!draws(&face, "思源黑体"));
