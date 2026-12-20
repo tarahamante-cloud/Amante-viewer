@@ -454,7 +454,7 @@ fn map_file(path: &Path) -> Option<memmap2::Mmap> {
 /// face it cannot open: fontations is also egui's parser, and this checks
 /// the `head`, `hhea` and `maxp` tables before passing the data along.
 fn face_with(data: &[u8], c: char, only: Option<u32>) -> Option<u32> {
-    let faces = amante_fonts::fonts_in_collection(data).unwrap_or(1).unwrap_or(1).min(64);
+    let faces = amante_fonts::fonts_in_collection(data).unwrap_or(1).min(64);
     let usable = |i: u32| amante_fonts::Face::parse(data, i).is_ok_and(|face| draws(&face, c));
     match only {
         Some(i) => (i < faces && usable(i)).then_some(i),

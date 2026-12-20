@@ -71,6 +71,16 @@ if tag in ("v0.9.13", "v0.9.14", "v0.9.15"):
             "amante_fonts::Face::parse(super::fonts::noto_regular(), 0)",
         ),
         (
+            "crates/aurora-viewer/src/ui/fonts/fallback.rs",
+            "ttf_parser::fonts_in_collection(data).unwrap_or(1).min(64)",
+            "amante_fonts::fonts_in_collection(data).unwrap_or(1).min(64)",
+        ),
+        (
+            "crates/aurora-viewer/src/ui/fonts/fallback.rs",
+            "ttf_parser::Face::parse(data, i)",
+            "amante_fonts::Face::parse(data, i)",
+        ),
+        (
             "crates/aurora-viewer/src/session_lock.rs",
             '''        let rule = MatchRule::builder()
             .msg_type(Type::Signal)

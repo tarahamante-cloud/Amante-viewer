@@ -42,7 +42,7 @@
     },
     "crates/aurora-viewer/src/ui/fonts/fallback.rs": {
       "base": "ae9c243cc7d6c49e4411e7f20dfeef1643592865cf9221d622ded30484c7e479",
-      "sha256": "4f5cba9318cb0f3196851f5cfb0317c1ceb4254abfd06c80038e432128a1098f"
+      "sha256": "ecb4253b1816212ddfa852b51081194312e4c9f634bd3009db84da97c5a08af5"
     },
     "crates/aurora-viewer/src/ui/fonts/preview.rs": {
       "base": "9a9b8fa5229b3cab5d5210f89235933b105c2071112ba5d426ef2abad2a83dc6",
