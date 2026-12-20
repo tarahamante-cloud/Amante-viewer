@@ -22,7 +22,7 @@
     },
     "crates/aurora-viewer/src/session_lock.rs": {
       "base": "94c5c452d1c1f206bd3d3870f67b75830d0fb57d75a0eff58c238ff52c9871de",
-      "sha256": "d9b34ed55bb497f22a2316490dacf57e23f99239d83fbaae03694a923b6ccf8a"
+      "sha256": "c4d23eb5f3b4f77b4f1d1e4032a73681ba2cb12d2b5594ca3f6a985f7c1ad460"
     },
     "crates/aurora-viewer/src/slurl_handoff.rs": {
       "base": "839d3d16796c6cb9b3c2afc3055df674738f389ed7c7b96252775b05332e1af8",

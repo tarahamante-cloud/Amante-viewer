@@ -112,8 +112,8 @@ mod bus {
     use std::sync::atomic::{AtomicBool, Ordering};
 
     use futures_lite::{Stream, StreamExt, stream};
+    use zbus::OwnedObjectPath;
     use zbus::message::Type;
-    use zbus::zvariant::OwnedObjectPath;
     use zbus::{Connection, MatchRule, Message, MessageStream, Proxy};
 
     use super::{SAVERS, Saver, Source, Sources};
@@ -426,11 +426,11 @@ mod tests {
 
     #[zbus::interface(name = "org.freedesktop.login1.Manager")]
     impl FakeManager {
-        fn get_session(&self, id: &str) -> zbus::fdo::Result<zbus::zvariant::OwnedObjectPath> {
+        fn get_session(&self, id: &str) -> zbus::fdo::Result<zbus::OwnedObjectPath> {
             if id != "auto" {
                 return Err(zbus::fdo::Error::Failed(format!("no session {id}")));
             }
-            zbus::zvariant::OwnedObjectPath::try_from(FAKE_SESSION).map_err(|e| zbus::fdo::Error::Failed(e.to_string()))
+            zbus::OwnedObjectPath::try_from(FAKE_SESSION).map_err(|e| zbus::fdo::Error::Failed(e.to_string()))
         }
     }
 

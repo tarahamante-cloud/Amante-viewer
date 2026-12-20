@@ -136,6 +136,12 @@ if tag in ("v0.9.13", "v0.9.14", "v0.9.15"):
     path = prepared / "crates/aurora-viewer/src/session_lock.rs"
     text = path.read_text()
     builder_adaptations = [
+        (
+            "    use zbus::message::Type;\n    use zbus::zvariant::OwnedObjectPath;",
+            "    use zbus::OwnedObjectPath;\n    use zbus::message::Type;",
+            1,
+        ),
+        ("zbus::zvariant::OwnedObjectPath", "zbus::OwnedObjectPath", 2),
         ("zbus::connection::Builder::address(bus.address.as_str())?", "zbus::connection::Builder::address(bus.address.as_str())", 4),
         (".name(saver.name)?", ".name(saver.name)", 1),
         ('.name("org.freedesktop.login1")?', '.name("org.freedesktop.login1")', 1),
@@ -147,8 +153,43 @@ if tag in ("v0.9.13", "v0.9.14", "v0.9.15"):
         if text.count(old) == expected:
             text = text.replace(old, new)
         else:
-            assert text.count(new) == expected, f"Expected {expected} zbus builder calls in session-lock tests"
+            assert text.count(new) == expected, f"Expected {expected} compatible zbus API calls in session-lock tests"
     path.write_text(text)
+
+    brand_test_adaptations = [
+        (
+            "crates/aurora-viewer/src/credentials.rs",
+            '["get Aurora Viewer"]',
+            '["get Amante Viewer"]',
+        ),
+        (
+            "crates/aurora-viewer/src/credentials.rs",
+            '["get Aurora Viewer", "get Aurora Viewer MFA"]',
+            '["get Amante Viewer", "get Amante Viewer MFA"]',
+        ),
+        (
+            "crates/aurora-viewer/src/credentials.rs",
+            '["remove Aurora Viewer", "remove Aurora Viewer MFA", "read 3"]',
+            '["remove Amante Viewer", "remove Amante Viewer MFA", "read 3"]',
+        ),
+        (
+            "crates/aurora-viewer/src/credentials.rs",
+            '"service":"Aurora Viewer","grid":"test-grid"',
+            '"service":"Amante Viewer","grid":"test-grid"',
+        ),
+        (
+            "crates/aurora-viewer/src/ui/login/carousel.rs",
+            'Id::new("amante-family-login-cover")',
+            'Id::unique("amante-family-login-cover")',
+        ),
+    ]
+    for name, old, new in brand_test_adaptations:
+        path = prepared / name
+        text = path.read_text()
+        if text.count(old) == 1:
+            path.write_text(text.replace(old, new, 1))
+        else:
+            assert text.count(new) == 1, f"Expected one Amante-specific API or test point in {name}"
 
 # Keep localization keys and protocol identifiers intact. The release's new
 # product-owned copy follows the existing Amante identity; author credits do not.

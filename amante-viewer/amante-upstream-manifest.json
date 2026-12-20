@@ -2,7 +2,7 @@
   "added": {
     "AMANTE.md": "f195d5c80d9c62d55f87d862f34ccb68ed4c474c85ebe3bbe3b43c85f591b649",
     "assets/branding/amante-crest-icon.png": "e37250488896e309661bc9e936e3f8526284fa37ac89d46c1646c0c8ff4f4132",
-    "assets/branding/amante-family-login.jpg": "b3f0d8138cbb7e8903a33df7f21a864865a824200b5640ee228950c62fd34b3e",
+    "assets/branding/amante-family-login.jpg": "4bb2849ce1ee813bc4d5377406af5052b4107936283eff0faae950adfc4e1092",
     "crates/amante-local-ipc/Cargo.toml": "e113537b74d9b5c8354cb5bae71fdde62df39d70f94a1e004797ac2d1d09f1ad",
     "crates/amante-local-ipc/src/lib.rs": "267922388f57cafb9b628c1913f9663939de5f1bd27fb0e99e42cc41c6d1dee0",
     "crates/amante-local-ipc/src/pairing.rs": "094b91c11ce10ed359ba98b1aa008e794213c9d7ed74561d62157cd5a17d49fe",
@@ -207,7 +207,7 @@
       "upstream": "c21ab65606f788e6171a743012831acfb5c37864c4eb8ed11954dcd4e6d71d29"
     },
     "THIRD-PARTY-LICENSES.md": {
-      "amante": "6557f6f85a1a14be58ec429371d8add8a0ad63fe6b658e977d9aa18693bc4f9e",
+      "amante": "784a5b1806fdaa3cb048298cdd9655fd6962961aa70d9cfde02457b1f4b66405",
       "upstream": "6557f6f85a1a14be58ec429371d8add8a0ad63fe6b658e977d9aa18693bc4f9e"
     },
     "TRADEMARKS.md": {
@@ -32823,7 +32823,7 @@
       "upstream": "c4b2919e1ec919bf4cb2e0b89ffbdb41e04041919632c04e417c6012e2cd9c6f"
     },
     "crates/aurora-viewer/src/credentials.rs": {
-      "amante": "941cd7225009cb99e41ede10001fc14c84bb480832f0e351cbeb5da6ebab9acb",
+      "amante": "b1189720f1fd7e15b6052388078d6192815b1fbcb0eb8014d6fb6077e81882ff",
       "upstream": "0adf52719266421da9bc8cbd0144776d480092762787a692fc6f537d5bb9de23"
     },
     "crates/aurora-viewer/src/cursors.rs": {
@@ -36863,7 +36863,7 @@
       "upstream": "b090ff501725fdc5810eba91ce5fe345d1f61f6e26a42be366ab8d330a2bdd81"
     },
     "crates/aurora-viewer/src/ui/login/carousel.rs": {
-      "amante": "3ffad7675cbbd26e3c3ad0dde748adab520679b82a969ccb4ac54d7cd979c7b6",
+      "amante": "00c67494dbd973c38113fbc6f85acb076d726e9c1cb63033cb5953724cdc1fc6",
       "upstream": "51a6f94d7385262b97bf5e231cf60c3fd1abad213cbf5704f1460ad6555bb76c"
     },
     "crates/aurora-viewer/src/ui/login/chrome.rs": {

@@ -2049,7 +2049,7 @@ mod tests {
         assert_eq!(read.password, Some(Read::Refused));
         assert!(read.mfa.is_none());
         // one unlock dialog, not two
-        assert_eq!(*locked.calls.borrow(), ["get Aurora Viewer"]);
+        assert_eq!(*locked.calls.borrow(), ["get Amante Viewer"]);
         // the authorization alone (Remember password off) still asks once
         let read = login_read(&locked, false, true);
         assert_eq!((read.password, read.mfa), (None, Some(Read::Refused)));
@@ -2135,7 +2135,7 @@ mod tests {
         );
         store.calls.borrow_mut().clear();
         let read = login_read(&store, true, true);
-        assert_eq!(*store.calls.borrow(), ["get Aurora Viewer", "get Aurora Viewer MFA"]);
+        assert_eq!(*store.calls.borrow(), ["get Amante Viewer", "get Amante Viewer MFA"]);
         assert_eq!(read.password, Some(Read::Missing));
         assert!(matches!(read.mfa, Some(Read::Found(ref found)) if found.hash == "synthetic-mfa"));
         // something kept that is not a login hash is not used
@@ -2201,7 +2201,7 @@ mod tests {
                 Job::Store { .. } | Job::Write { .. } | Job::Resume => unreachable!(),
             })
             .collect();
-        assert_eq!(kept, ["remove Aurora Viewer", "remove Aurora Viewer MFA", "read 3"]);
+        assert_eq!(kept, ["remove Amante Viewer", "remove Amante Viewer MFA", "read 3"]);
         assert!(coalesce(Vec::new()).is_empty());
     }
 
@@ -2997,7 +2997,7 @@ mod tests {
 
     #[test]
     fn the_first_versions_file_is_read_with_its_removals_older_than_any_save() {
-        let first = br#"[{"service":"Aurora Viewer","grid":"test-grid","username":"synthetic.resident"}]"#;
+        let first = br#"[{"service":"Amante Viewer","grid":"test-grid","username":"synthetic.resident"}]"#;
         let mut journal = parse_journal(first).expect("parsed");
         assert_eq!(journal.removals, [removal(SERVICE, "synthetic.resident", 0)]);
         assert!(journal.last.is_empty());

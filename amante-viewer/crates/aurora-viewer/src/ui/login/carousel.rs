@@ -27,7 +27,7 @@ use egui::{Context, Id, LayerId, Rect, RichText, Sense, Stroke, StrokeKind, Vec2
 const AMANTE_FAMILY_LOGIN_COVER: &[u8] = include_bytes!("../../../../../assets/branding/amante-family-login.jpg");
 
 fn family_login_cover(ctx: &Context) -> Option<egui::TextureHandle> {
-    let id = Id::new("amante-family-login-cover");
+    let id = Id::unique("amante-family-login-cover");
     if let Some(texture) = ctx.data(|data| data.get_temp::<egui::TextureHandle>(id)) {
         return Some(texture);
     }
