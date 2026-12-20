@@ -73,7 +73,7 @@ if tag in ("v0.9.13", "v0.9.14", "v0.9.15"):
         (
             "crates/aurora-viewer/src/ui/fonts/fallback.rs",
             "ttf_parser::fonts_in_collection(data).unwrap_or(1).min(64)",
-            "amante_fonts::fonts_in_collection(data).min(64)",
+            "amante_fonts::fonts_in_collection(data).unwrap_or(1).min(64)",
         ),
         (
             "crates/aurora-viewer/src/ui/fonts/fallback.rs",
@@ -135,12 +135,20 @@ if tag in ("v0.9.13", "v0.9.14", "v0.9.15"):
 
     path = prepared / "crates/aurora-viewer/src/session_lock.rs"
     text = path.read_text()
-    old = "zbus::connection::Builder::address(bus.address.as_str())?"
-    new = "zbus::connection::Builder::address(bus.address.as_str())"
-    if text.count(old) == 4:
-        path.write_text(text.replace(old, new))
-    else:
-        assert text.count(new) == 4, "Expected four zbus address builders in session-lock tests"
+    builder_adaptations = [
+        ("zbus::connection::Builder::address(bus.address.as_str())?", "zbus::connection::Builder::address(bus.address.as_str())", 4),
+        (".name(saver.name)?", ".name(saver.name)", 1),
+        ('.name("org.freedesktop.login1")?', '.name("org.freedesktop.login1")', 1),
+        (".serve_at(saver.path, FakeSaver(true))?", ".serve_at(saver.path, FakeSaver(true))", 1),
+        ('.serve_at("/org/freedesktop/login1", FakeManager)?', '.serve_at("/org/freedesktop/login1", FakeManager)', 1),
+        (".serve_at(FAKE_SESSION, FakeSession(true))?", ".serve_at(FAKE_SESSION, FakeSession(true))", 1),
+    ]
+    for old, new, expected in builder_adaptations:
+        if text.count(old) == expected:
+            text = text.replace(old, new)
+        else:
+            assert text.count(new) == expected, f"Expected {expected} zbus builder calls in session-lock tests"
+    path.write_text(text)
 
 # Keep localization keys and protocol identifiers intact. The release's new
 # product-owned copy follows the existing Amante identity; author credits do not.

@@ -22,7 +22,7 @@
     },
     "crates/aurora-viewer/src/session_lock.rs": {
       "base": "94c5c452d1c1f206bd3d3870f67b75830d0fb57d75a0eff58c238ff52c9871de",
-      "sha256": "fe997f8175d9f88889c4256defe082ad7271cbb2f83bcf58e5dce5078ef197e5"
+      "sha256": "d9b34ed55bb497f22a2316490dacf57e23f99239d83fbaae03694a923b6ccf8a"
     },
     "crates/aurora-viewer/src/slurl_handoff.rs": {
       "base": "839d3d16796c6cb9b3c2afc3055df674738f389ed7c7b96252775b05332e1af8",
@@ -42,7 +42,7 @@
     },
     "crates/aurora-viewer/src/ui/fonts/fallback.rs": {
       "base": "ae9c243cc7d6c49e4411e7f20dfeef1643592865cf9221d622ded30484c7e479",
-      "sha256": "d2b3ac6d9e6d096dc8de3dbfa559caabd71449466840c73bbeff7d638da35f2a"
+      "sha256": "ecb4253b1816212ddfa852b51081194312e4c9f634bd3009db84da97c5a08af5"
     },
     "crates/aurora-viewer/src/ui/fonts/preview.rs": {
       "base": "9a9b8fa5229b3cab5d5210f89235933b105c2071112ba5d426ef2abad2a83dc6",
