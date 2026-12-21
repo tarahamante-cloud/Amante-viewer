@@ -1,36 +1,27 @@
-# Amante Viewer Alpha v0.9.16
+# Amante Viewer Alpha v0.9.18
 
-Based on official Aurora Viewer release `v0.9.13`, commit
-`e961b7df61c49552773f3bc209d7d80d92a0b16b`, including the cumulative
-`v0.9.12` update.
+Based on official Aurora Viewer release `v0.9.15`, commit
+`890909e2858c4c0aee19f29b4de41506fff3622d`. See the upstream release notes at
+<https://github.com/Aurora-Viewer/Aurora-Viewer/releases/tag/v0.9.15>.
 
-This update includes Aurora's new interface languages, Game Controls, world
-photo looks and LUTs, Phototools lighting and depth-of-field controls,
-ray-traced shadows and indirect lighting, optional planet curvature, and
-updates across chat, avatars, inventory and building tools. The rendering,
-texture, clothing, networking and other protected runtime files are
-byte-identical to official Aurora `v0.9.13`.
-Amante retains its name, crest, palette, profile and credential namespaces,
-owner feeds, packaging, maintained dependencies and local-peer protections.
-Amante's mutual Blender session pairing remains in place; use the matching
-Amante Blender add-on.
+This update includes Aurora's customizable interface bars, blocks, drawers and
+saved layouts with undo/redo; a tabbed inventory explorer with split views,
+columns, filters and preview; Inspect and Area Search with a 3D view; LiveMesh
+for Maya 2022+ and the Fit lab; a rebuilt AO window with avatar preview; Aurora
+Weather sun and moon rays, motion blur and volumetric fog; and voice across
+region borders. Rendering, textures, world, networking, wearables and other
+protected runtime files remain byte-identical to the official Aurora source.
 
-This Alpha also keeps Amante's reviewed dependency security fixes:
-maintained font metadata parsing and Linux credential/D-Bus libraries,
-patched certificate validation, Markdown parsing and constant-time utilities.
-See `amante-security-manifest.json` for the exact security-maintenance
-exceptions. Those dependency changes do not locally rewrite Aurora's
-rendering, world-texture, networking or wearable engine code.
+Amante keeps its name, family crest, green-and-copper palette, owner update
+feed, saved accounts, and Amante-owned data and credential paths. The login
+account cards use the Amante Family image. LiveMesh uses Amante's temporary
+mutual pairing; it does not write pairing codes to disk. Use the matching
+Amante Blender add-on and enter the current pairing code shown in LiveMesh.
 
-LICENSE and NOTICE.md retain Aurora and third-party attribution. The source manifest records every original and branded file hash.
+Amante requires builds older than `0.9.18` to update within 48 hours. Settings
+and cache are kept; shaders compile on the first start. DLSS is an optional
+private-build feature and is not included in the public download.
 
-This incremental update keeps existing Amante settings and saved accounts.
-The cache may take longer to rebuild the first region after updating. A
-Windows desktop shortcut is created on the first normal
-launch from the extracted folder, without administrator access. Keep that
-folder in place. Removing the viewer's registrations also removes its own
-shortcut, never another program's shortcut.
-Reports and updates use the Amante repository. Direct OAuth reporting is
-unconfigured rather than using Aurora's app. Existing user skins remain user
-choices. Native build/test checks do not prove texture loading in a live
-Second Life session.
+LICENSE and NOTICE.md retain Aurora and third-party attribution. The source
+manifest records imported and Amante-owned files. Native build and test checks
+do not prove behavior in a logged-in Second Life session.

@@ -25,6 +25,11 @@ Copy-Item -LiteralPath $Exe -Destination (Join-Path $Out $binaryName) -ErrorActi
 # The emoji font is inside the exe; its licence ships, and the assets folder
 # stays: the updater of the published versions refuses a package without it.
 Copy-Item -LiteralPath (Join-Path $Source 'assets/emoji/LICENSE-OFL.txt') -Destination (Join-Path $Out 'assets/emoji') -ErrorAction Stop
+# UI font licence notices ship with the packaged fonts.
+$fontLicenses = Join-Path $Source 'crates/aurora-viewer/assets/fonts'
+$fontLicensesOut = Join-Path $Out 'assets/fonts'
+New-Item -ItemType Directory -Force -Path $fontLicensesOut -ErrorAction Stop | Out-Null
+Get-ChildItem -LiteralPath $fontLicenses -Filter 'LICENSE-*.txt' -File -ErrorAction Stop | Copy-Item -Destination $fontLicensesOut -ErrorAction Stop
 # The spelling dictionaries are inside the exe too: their licences ship
 # (GPL, LGPL and MPL ask for the text), one per dictionary, with the list of
 # their sources.

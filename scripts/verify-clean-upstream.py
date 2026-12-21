@@ -30,6 +30,7 @@ allowed_security_files = {
     "crates/aurora-viewer/src/slurl_handoff.rs",
     "crates/aurora-viewer/src/ui/options/pages/game_controls.rs",
     "crates/aurora-viewer/src/imports/file_picker/linux/portal.rs",
+    "crates/aurora-viewer/src/session_lock.rs",
     "crates/aurora-viewer/src/updater.rs",
 }
 allowed_security_added = {
@@ -68,7 +69,7 @@ for name, hashes in manifest["files"].items():
             packages = tomllib.loads(data.decode())["package"]
             versions = {p["name"]: p["version"] for p in packages}
             assert not set(versions) & {"ttf-parser", "owned_ttf_parser", "ab_glyph", "zvariant", "zbus_names", "zvariant_derive", "secret-service"}, "Unmaintained dependency reintroduced"
-            for package, version in {"ctutils": "0.4.7", "rustls-webpki": "0.103.17", "pulldown-cmark": "0.13.6"}.items():
+            for package, version in {"ctutils": "0.4.9", "rustls-webpki": "0.103.17", "pulldown-cmark": "0.13.6"}.items():
                 found = [p["version"] for p in packages if p["name"] == package]
                 # ctutils' only remaining consumer disappeared with the old
                 # saved-login backend. Absence resolves its advisory too.

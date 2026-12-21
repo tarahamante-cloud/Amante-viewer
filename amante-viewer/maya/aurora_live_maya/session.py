@@ -245,6 +245,7 @@ class Session:
             int(port),
             pairing_code,
             capabilities=("import-lods", "shape-transfer", "shape-apply"),
+            program=("maya", str(cmds.about(version=True))),
         )
         self.revision, self.last_content, self.forced = 0, None, True
         self._rewatch()

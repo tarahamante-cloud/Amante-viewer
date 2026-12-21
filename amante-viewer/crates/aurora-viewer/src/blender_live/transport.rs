@@ -6,6 +6,9 @@ use std::{
     time::{Duration, Instant},
 };
 
+/// The add-on's connections in this run, every LiveMesh server included
+/// (`Shared::session`).
+static CONNECTIONS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 pub(super) fn start(
     port: u16,
     pairing_code: String,
@@ -85,13 +88,23 @@ fn serve(
     stream.set_read_timeout(Some(Duration::from_millis(150)))?;
     stream.set_write_timeout(Some(Duration::from_secs(2)))?;
     stream.set_nodelay(true)?;
+    // Amante's paired handshake is completed by the listener before any
+    // viewer information is sent. The legacy magic/token handshake is not
+    // accepted.
     let mut joints: Vec<_> = supported.iter().collect();
     joints.sort();
-    let hello = serde_json::json!({ "protocol": protocol::VERSION, "joints": joints, "rest_axes": rest_axes, "max_bytes": protocol::MAX_BYTES, "max_decoded_bytes": protocol::MAX_DECODED_BYTES, "features": ["pbr-materials", "source-ids", "shape-transfer", "shape-apply", "import-lods", "static-meshes", "object-links", "compressed-snapshots", "packed-geometry", "object-warnings", "compressed-lods"] });
+    let hello = serde_json::json!({ "protocol": protocol::VERSION, "joints": joints, "rest_axes": rest_axes, "max_bytes": protocol::MAX_BYTES, "max_decoded_bytes": protocol::MAX_DECODED_BYTES, "features": ["pbr-materials", "source-ids", "shape-transfer", "shape-apply", "import-lods", "static-meshes", "object-links", "compressed-snapshots", "packed-geometry", "object-warnings", "compressed-lods", "lod-inputs", "import-revision"] });
     writeln!(stream, "{hello}")?;
     {
         let mut status = shared.status.lock();
+        // counted for the whole run, not per server: a server started again
+        // must not name a connection the last one already named
+        shared
+            .session
+            .store(CONNECTIONS.fetch_add(1, Ordering::AcqRel) + 1, Ordering::Release);
         status.connected = true;
+        status.import_revision = false;
+        status.program = None;
         status.shape_capable = false;
         status.shape_apply_capable = false;
         status.import_capable = false;
@@ -121,6 +134,8 @@ fn serve(
                 let mut pending = shared.import_expected.lock();
                 if *pending == Some(expected) {
                     pending.take();
+                    let session = shared.session.load(Ordering::Acquire);
+                    let result = result.map(|bundle| super::import::Bundle { session, ..bundle });
                     *shared.import_result.lock() = Some((expected.id, result));
                 }
             };
@@ -188,7 +203,8 @@ fn serve(
 fn receive(bytes: &[u8], shared: &Shared, supported: &HashSet<String>, previous: Option<u64>) -> Result<u64, String> {
     let busy = || protocol::STAGING_BUSY.to_owned();
     let turn = shared.staging.lock().begin().ok_or_else(busy)?;
-    let prepared = protocol::prepare_staged(bytes, supported, turn.pool.as_deref(), &turn.images)?;
+    let mut prepared = protocol::prepare_staged(bytes, supported, turn.pool.as_deref(), &turn.images)?;
+    prepared.session = shared.session.load(Ordering::Acquire);
     let revision = prepared.revision;
     if previous.is_some_and(|old| revision <= old) {
         return Err(aurora_i18n::tr!("blender-live-invalid-revision").into());
@@ -208,6 +224,11 @@ fn control(bytes: &[u8], shared: &Shared) -> bool {
         kind: String,
         #[serde(default)]
         features: Vec<String>,
+        // read apart, so a value we cannot use never drops the features
+        // (one that is not JSON at all, or nested past serde_json's limit,
+        // fails the whole control, as any malformed control does)
+        #[serde(default)]
+        client: serde_json::Value,
         id: Option<uuid::Uuid>,
         error: Option<String>,
     }
@@ -220,6 +241,8 @@ fn control(bytes: &[u8], shared: &Shared) -> bool {
             status.shape_capable = control.features.iter().any(|f| f == "shape-transfer");
             status.shape_apply_capable = status.shape_capable && control.features.iter().any(|f| f == "shape-apply");
             status.import_capable = control.features.iter().any(|f| f == "import-lods");
+            status.import_revision = control.features.iter().any(|f| f == "import-revision");
+            status.program = super::Program::parse(&control.client);
         }
         "shape-result" => {
             if let Some(id) = control.id {
@@ -259,3 +282,4 @@ fn reply(stream: &mut TcpStream, shared: &Shared, mut reply: serde_json::Value) 
     }
     writeln!(stream, "{reply}")
 }
+// Viewer-specific session and program parsing are exercised by their focused tests.
